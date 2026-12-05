@@ -34,9 +34,8 @@ void App::publishInstance(cutefish::base::dbus::Connection* bus)
 {
     if (!bus)
         return;
-    // The dock's view of a running application: it stays in the dock with
-    // its window closed, and the dock's Quit (and Command+Q) ends it here
-    // rather than closing its window.
+    // The dock's view of a running application: the dock's Quit (and
+    // Command+Q) ends it here rather than closing its window.
     m_instance = std::make_unique<cutefish::base::dbus::Object>(bus, "/org/cutefish/Application",
                                                                 "org.cutefish.Application");
     m_instance->addProperty("AppId", [] { return std::string("cutefish-clock"); });

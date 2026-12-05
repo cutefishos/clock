@@ -93,7 +93,6 @@ ClockWindow::ClockWindow(Options options)
     m_window->resize({style::windowWidth, style::windowHeight});
     if (options.restoresSize)
         m_window->setRestoresSize("Main");
-    m_window->onCloseRequested = [this] { m_window->hideApplication(); };
 
     m_context = std::make_unique<PageContext>(*m_window, std::move(options.paths), options.bus);
     m_context->isCurrent = [this](const Page& page) { return &page == m_pages[size_t(m_tab)]; };
@@ -279,7 +278,7 @@ void ClockWindow::installShortcuts()
         if (!page->newItemText().empty())
             page->newItem();
     });
-    window.addShortcut(ControlModifier, key::letter('w'), [this] { m_window->hideApplication(); });
+    window.addShortcut(ControlModifier, key::letter('w'), [] { Application::instance()->quit(); });
     window.addShortcut(ControlModifier, key::letter('q'), [] { Application::instance()->quit(); });
 }
 
@@ -318,7 +317,7 @@ void ClockWindow::buildMainMenu()
     file->setItemKeyEquivalent(newItem, "n", ctrl);
     const size_t separator = newItem + 1;
     file->addSeparator();
-    const size_t close = file->addItem(tr("Close Window"), [this] { m_window->hideApplication(); });
+    const size_t close = file->addItem(tr("Close Window"), [] { Application::instance()->quit(); });
     file->setItemKeyEquivalent(close, "w", ctrl);
     file->onAboutToShow = [this, file, newItem, separator] {
         const std::string text = m_pages[size_t(m_tab)]->newItemText();
