@@ -5,6 +5,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
+#include <vector>
 
 #include "ui/bitmap.h"
 #include "ui/scroll_bar.h"
@@ -268,6 +270,59 @@ TEST_P(WorldClockLayout, TheCityListBarSitsAtTheDialogsEdgeAndCorner)
     (void)start;
     EXPECT_NEAR(size.height - bottom, ScrollBar::cornerPadding(Theme::current().windowRadius), tolerance);
     EXPECT_NEAR(handleRight(bar, scale), size.width - ScrollBar::inset, tolerance);
+}
+
+// The pixels that differ between two pictures of a face, each of which
+// must lie in the rect, in the face's coordinates.
+static int changesInside(const Bitmap& before, const Bitmap& after, const RectF& rect, double scale)
+{
+    int changed = 0;
+    for (int y = 0; y < before.height(); ++y) {
+        for (int x = 0; x < before.width(); ++x) {
+            if (before.pixel(x, y) == after.pixel(x, y))
+                continue;
+            ++changed;
+            if ((x + 1) / scale <= rect.x || x / scale >= rect.right() || (y + 1) / scale <= rect.y
+                || y / scale >= rect.bottom())
+                ADD_FAILURE() << "pixel " << x << "," << y << " changed outside the hands";
+        }
+    }
+    return changed;
+}
+
+static RectF unitedRect(const RectF& a, const RectF& b)
+{
+    const double left = std::min(a.x, b.x);
+    const double top = std::min(a.y, b.y);
+    return {left, top, std::max(a.right(), b.right()) - left, std::max(a.bottom(), b.bottom()) - top};
+}
+
+TEST_P(WorldClockLayout, TheHandsRepaintOnlyWhereTheyMove)
+{
+    const double scale = GetParam();
+    PageFixture fixture(scale);
+    WorldClockPage* page = showPage(fixture);
+    // A face over its card, among others.
+    ClockFace* face = page->grid()->cards()[2]->face();
+    cutefish::base::ClockTime previousTime{4, 41, 10, 0};
+    face->setTime(previousTime, 1);
+    Bitmap previous = face->grab(scale);
+    // A tick, the settle through it, and a minute turning over. Within a
+    // second only the second hand's rect repaints.
+    const std::vector<std::pair<cutefish::base::ClockTime, double>> moments = {
+            {{4, 41, 11, 0}, 0}, {{4, 41, 11, 0}, 0.4}, {{4, 41, 11, 0}, 1.05}, {{4, 41, 11, 0}, 1},
+            {{4, 41, 59, 0}, 1}, {{4, 42, 0, 0}, 0}, {{4, 42, 0, 0}, 1}};
+    for (const auto& [time, step] : moments) {
+        const bool secondOnly = time == previousTime;
+        const RectF before = secondOnly ? face->secondHandRect() : face->handsRect();
+        face->setTime(time, step);
+        const Bitmap next = face->grab(scale);
+        const RectF after = secondOnly ? face->secondHandRect() : face->handsRect();
+        EXPECT_GT(changesInside(previous, next, unitedRect(before, after), scale), 0)
+                << time.minute << ":" << time.second << " step " << step;
+        previous = next;
+        previousTime = time;
+    }
 }
 
 TEST(WorldClockLayoutWidths, ColumnsFollowTheWidth)

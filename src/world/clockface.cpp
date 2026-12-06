@@ -63,6 +63,30 @@ static uint32_t nextRandom(uint32_t& state)
     return state;
 }
 
+static RectF united(const RectF& a, const RectF& b)
+{
+    const double left = std::min(a.x, b.x);
+    const double top = std::min(a.y, b.y);
+    return {left, top, std::max(a.right(), b.right()) - left, std::max(a.bottom(), b.bottom()) - top};
+}
+
+static RectF circleRect(PointF centre, double radius)
+{
+    return {centre.x - radius, centre.y - radius, radius * 2, radius * 2};
+}
+
+struct ClockFace::Hands
+{
+    PointF centre;
+    double radius = 0;
+    PointF shadowOffset;
+    Path hour;
+    Path minute;
+    Path second;
+    double secondWidth = 0;
+    PointF weight;
+};
+
 ClockFace::ClockFace()
 {
     for (int hour = 1; hour <= 12; ++hour) {
@@ -90,9 +114,12 @@ void ClockFace::setTime(const cutefish::base::ClockTime& time, double secondStep
 {
     if (time == m_time && secondStep == m_secondStep)
         return;
+    // Within a second only the second hand moves.
+    const bool secondOnly = time == m_time;
+    const RectF before = secondOnly ? secondHandRect() : handsRect();
     m_time = time;
     m_secondStep = secondStep;
-    requestPaint();
+    requestPaint(united(before, secondOnly ? secondHandRect() : handsRect()));
 }
 
 void ClockFace::updatePalette()
@@ -118,6 +145,52 @@ void ClockFace::layout()
         numeral->setGeometry({std::round(at.x - hint.width / 2), std::round(at.y - hint.height / 2), std::ceil(hint.width),
                               std::ceil(hint.height)});
     }
+}
+
+ClockFace::Hands ClockFace::hands() const
+{
+    Hands hands;
+    const double radius = std::min(geometry().width, geometry().height) / 2;
+    const PointF centre{geometry().width / 2, geometry().height / 2};
+    hands.centre = centre;
+    hands.radius = radius;
+    hands.shadowOffset = {0, std::max(0.8, radius * 0.02)};
+
+    const HandAngles angles = handAngles(m_time);
+    hands.hour = rotated(handPath(centre, radius * 0.5, radius * 0.08, radius * 0.075, radius * 0.05), centre,
+                         angles.hour);
+    hands.minute = rotated(handPath(centre, radius * 0.8, radius * 0.08, radius * 0.06, radius * 0.035), centre,
+                           angles.minute);
+
+    // The second hand steps from the last second to this one.
+    const double second = angles.second - 6 * (1 - m_secondStep);
+    hands.secondWidth = std::max(1.0, radius * 0.018);
+    Path secondHand;
+    secondHand.moveTo(centre.x, centre.y + radius * 0.2);
+    secondHand.lineTo(centre.x, centre.y - radius * 0.88);
+    hands.second = rotated(secondHand, centre, second);
+    hands.weight = polar(centre, -radius * 0.16, second);
+    return hands;
+}
+
+RectF ClockFace::secondHandRect() const
+{
+    const Hands hands = this->hands();
+    const double pen = hands.secondWidth / 2;
+    RectF rect = united(hands.second.boundingRect().adjusted(-pen, -pen, pen, pen),
+                        circleRect(hands.weight, hands.radius * 0.04));
+    rect = united(rect, circleRect(hands.centre, hands.radius * 0.045));
+    // Its shadow below, and a pixel of antialiasing around.
+    return rect.adjusted(-1, -1, 1, hands.shadowOffset.y + 1);
+}
+
+RectF ClockFace::handsRect() const
+{
+    const Hands hands = this->hands();
+    RectF rect = united(hands.hour.boundingRect(), hands.minute.boundingRect());
+    rect = united(rect, circleRect(hands.centre, hands.radius * 0.06));
+    rect = rect.adjusted(-1, -1, 1, hands.shadowOffset.y + 1);
+    return united(rect, secondHandRect());
 }
 
 void ClockFace::paint(Painter& painter)
@@ -157,29 +230,18 @@ void ClockFace::paint(Painter& painter)
                          (hour ? 1.6 : 0.9) * painter.scale());
     }
 
-    const HandAngles angles = handAngles(m_time);
-    const PointF shadowOffset{0, std::max(0.8, radius * 0.02)};
-    const Path hourHand = rotated(handPath(centre, radius * 0.5, radius * 0.08, radius * 0.075, radius * 0.05),
-                                  centre, angles.hour);
-    const Path minuteHand = rotated(handPath(centre, radius * 0.8, radius * 0.08, radius * 0.06, radius * 0.035),
-                                    centre, angles.minute);
-    painter.fillPath(hourHand.translated(shadowOffset.x, shadowOffset.y), palette.handShadow);
-    painter.fillPath(minuteHand.translated(shadowOffset.x, shadowOffset.y), palette.handShadow);
-    painter.fillPath(hourHand, palette.hands);
-    painter.fillPath(minuteHand, palette.hands);
+    const Hands hands = this->hands();
+    const PointF shadowOffset = hands.shadowOffset;
+    painter.fillPath(hands.hour.translated(shadowOffset.x, shadowOffset.y), palette.handShadow);
+    painter.fillPath(hands.minute.translated(shadowOffset.x, shadowOffset.y), palette.handShadow);
+    painter.fillPath(hands.hour, palette.hands);
+    painter.fillPath(hands.minute, palette.hands);
     painter.fillPath(circle(centre, radius * 0.06), palette.hands);
 
-    // The second hand steps from the last second to this one.
-    const double second = angles.second - 6 * (1 - m_secondStep);
-    const double width = std::max(1.0, radius * 0.018);
-    Path secondHand;
-    secondHand.moveTo(centre.x, centre.y + radius * 0.2);
-    secondHand.lineTo(centre.x, centre.y - radius * 0.88);
-    const Path turned = rotated(secondHand, centre, second);
-    painter.strokePath(turned.translated(shadowOffset.x, shadowOffset.y), palette.handShadow, width, LineCap::Round);
-    painter.strokePath(turned, kSecondHand, width, LineCap::Round);
-    const PointF weight = polar(centre, -radius * 0.16, second);
-    painter.fillPath(circle(weight, radius * 0.04), kSecondHand);
+    painter.strokePath(hands.second.translated(shadowOffset.x, shadowOffset.y), palette.handShadow,
+                       hands.secondWidth, LineCap::Round);
+    painter.strokePath(hands.second, kSecondHand, hands.secondWidth, LineCap::Round);
+    painter.fillPath(circle(hands.weight, radius * 0.04), kSecondHand);
     painter.fillPath(circle(centre, radius * 0.045), kSecondHand);
     painter.fillPath(circle(centre, radius * 0.018), palette.dialBottom);
 }

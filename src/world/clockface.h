@@ -32,13 +32,20 @@ public:
     // way from the previous second to this one (1 at rest).
     void setTime(const cutefish::base::ClockTime& time, double secondStep);
     const SkyPalette& palette() const { return m_palette; }
+    // Where the hands and their shadows draw, in the face's coordinates: all
+    // of them, or the second hand alone.
+    cutefish::ui::RectF handsRect() const;
+    cutefish::ui::RectF secondHandRect() const;
 
 protected:
     void layout() override;
     void paint(cutefish::ui::Painter& painter) override;
 
 private:
+    struct Hands;
+
     void updatePalette();
+    Hands hands() const;
 
     std::array<cutefish::ui::Label*, 12> m_numerals{};
     Sky m_sky;
