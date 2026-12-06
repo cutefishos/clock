@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cmath>
 #include <string>
+#include <vector>
 
 #include "base/transform.h"
 #include "ui/label.h"
@@ -73,6 +74,19 @@ static RectF united(const RectF& a, const RectF& b)
 static RectF circleRect(PointF centre, double radius)
 {
     return {centre.x - radius, centre.y - radius, radius * 2, radius * 2};
+}
+
+// Whether anything drawn in the rect, with a pixel of antialiasing around it,
+// reaches the parts of the clip this frame repaints.
+static bool reaches(const std::vector<RectF>& parts, const RectF& rect)
+{
+    const RectF outset = rect.adjusted(-1, -1, 1, 1);
+    for (const RectF& part : parts) {
+        if (outset.x < part.right() && part.x < outset.right() && outset.y < part.bottom()
+            && part.y < outset.bottom())
+            return true;
+    }
+    return false;
 }
 
 struct ClockFace::Hands
@@ -200,6 +214,9 @@ void ClockFace::paint(Painter& painter)
     const PointF centre{geometry().width / 2, geometry().height / 2};
     const RectF dial{centre.x - radius, centre.y - radius, size, size};
     const SkyPalette& palette = m_palette;
+    // A frame mostly repaints only where the second hand moves: what lies
+    // wholly outside that is not drawn at all.
+    const std::vector<RectF> parts = painter.clipRects();
 
     // Depth: the face sits a little above the card.
     painter.drawShadow(dial, radius, std::max(2.0, radius * 0.06), Color{0, 0, 0, 110},
@@ -214,6 +231,8 @@ void ClockFace::paint(Painter& painter)
             const double twinkle = 0.35 + 0.65 * double(nextRandom(state) % 100) / 100.0;
             const double dot = radius * (0.008 + 0.012 * double(nextRandom(state) % 100) / 100.0);
             const PointF at = polar(centre, distance, angle);
+            if (!reaches(parts, circleRect(at, std::max(dot, 0.5))))
+                continue;
             painter.fillPath(circle(at, std::max(dot, 0.5)),
                              Color{255, 255, 255, uint8_t(std::lround(170 * twinkle * palette.stars))});
         }
@@ -226,8 +245,14 @@ void ClockFace::paint(Painter& painter)
         const bool hour = minute % 5 == 0;
         const double outer = radius * 0.94;
         const double inner = radius * (hour ? 0.86 : 0.905);
-        painter.drawLine(polar(centre, inner, minute * 6), polar(centre, outer, minute * 6), palette.ticks,
-                         (hour ? 1.6 : 0.9) * painter.scale());
+        const PointF from = polar(centre, inner, minute * 6);
+        const PointF to = polar(centre, outer, minute * 6);
+        const double pen = hour ? 1.6 : 0.9;
+        const RectF bounds{std::min(from.x, to.x) - pen, std::min(from.y, to.y) - pen,
+                           std::abs(to.x - from.x) + 2 * pen, std::abs(to.y - from.y) + 2 * pen};
+        if (!reaches(parts, bounds))
+            continue;
+        painter.drawLine(from, to, palette.ticks, pen * painter.scale());
     }
 
     const Hands hands = this->hands();
