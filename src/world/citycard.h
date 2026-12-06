@@ -9,6 +9,7 @@
 
 #include "ui/view.h"
 #include "world/citydatabase.h"
+#include "world/palette.h"
 #include "world/settle.h"
 #include "world/sky.h"
 #include "world/zonetime.h"
@@ -51,6 +52,8 @@ public:
 
     // Advances the caption's crossfade; whether it still moves.
     bool advance(double elapsedMs);
+    // Paints the shadow again when `lift` has moved since it was painted.
+    void updateLift();
 
     // The motion the grid gives the card: where it is heading, how far it
     // has come in (0 to 1, out when removed) and how high a drag lifts it.
@@ -93,6 +96,9 @@ private:
     cutefish::ui::Label* m_period;
     SpringState m_captionFade;
     Sky m_sky;
+    // The card's top, from the sky.
+    cutefish::ui::Color m_glow = SkyPalette::of(Sky{}).glow;
+    double m_paintedLift = 0;
     ZoneTime m_there;
     double m_editProgress = 0;
     RemoveButton* m_remove;

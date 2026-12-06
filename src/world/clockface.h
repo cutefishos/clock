@@ -5,6 +5,7 @@
 
 #include <array>
 #include <cstdint>
+#include <vector>
 
 #include "base/locale.h"
 #include "ui/view.h"
@@ -36,6 +37,9 @@ public:
     // of them, or the second hand alone.
     cutefish::ui::RectF handsRect() const;
     cutefish::ui::RectF secondHandRect() const;
+    // Whether the dial paints opaquely over every pixel of the parts of a
+    // clip that reach the area, all in the face's coordinates.
+    bool coversOpaquely(const std::vector<cutefish::ui::RectF>& parts, const cutefish::ui::RectF& area) const;
 
 protected:
     void layout() override;

@@ -232,6 +232,7 @@ void CardGrid::place(CityCard* card)
     card->setOpacity(presence);
     card->setTransform(std::abs(size - 1) < 1e-4 ? Transform{} : Transform{{0, 0}, size});
     card->setVisible(presence > 0.001 || !card->removing);
+    card->updateLift();
 }
 
 void CardGrid::settleNow()

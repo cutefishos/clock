@@ -320,8 +320,18 @@ TEST_P(WorldClockLayout, TheHandsRepaintOnlyWhereTheyMove)
         const RectF after = secondOnly ? face->secondHandRect() : face->handsRect();
         EXPECT_GT(changesInside(previous, next, unitedRect(before, after), scale), 0)
                 << time.minute << ":" << time.second << " step " << step;
+        // The dial covers what the second hand repaints, so the card and
+        // the face's shadow under it are not drawn again.
+        if (secondOnly)
+            EXPECT_TRUE(face->coversOpaquely({unitedRect(before, after)}, face->localRect()));
         previous = next;
         previousTime = time;
+    }
+    for (int second = 0; second < 60; ++second) {
+        for (const double step : {0.0, 0.5, 1.06}) {
+            face->setTime({4, 41, second, 0}, step);
+            EXPECT_TRUE(face->coversOpaquely({face->secondHandRect()}, face->localRect())) << second << " " << step;
+        }
     }
 }
 

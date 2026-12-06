@@ -207,6 +207,26 @@ RectF ClockFace::handsRect() const
     return united(rect, secondHandRect());
 }
 
+bool ClockFace::coversOpaquely(const std::vector<RectF>& parts, const RectF& area) const
+{
+    if (m_palette.dialTop.a != 255 || m_palette.dialBottom.a != 255)
+        return false;
+    const double radius = std::min(geometry().width, geometry().height) / 2;
+    const PointF centre{geometry().width / 2, geometry().height / 2};
+    // Short of the antialiased edge.
+    const double inside = radius - 2;
+    for (const RectF& part : parts) {
+        if (!reaches({part}, area))
+            continue;
+        for (const PointF corner : {part.topLeft(), PointF{part.right(), part.y}, PointF{part.x, part.bottom()},
+                                    PointF{part.right(), part.bottom()}}) {
+            if (std::hypot(corner.x - centre.x, corner.y - centre.y) > inside)
+                return false;
+        }
+    }
+    return true;
+}
+
 void ClockFace::paint(Painter& painter)
 {
     const double size = std::min(geometry().width, geometry().height);
@@ -219,8 +239,11 @@ void ClockFace::paint(Painter& painter)
     const std::vector<RectF> parts = painter.clipRects();
 
     // Depth: the face sits a little above the card.
-    painter.drawShadow(dial, radius, std::max(2.0, radius * 0.06), Color{0, 0, 0, 110},
-                       {0, std::max(1.0, radius * 0.025)});
+    const double sigma = std::max(2.0, radius * 0.06);
+    const PointF drop{0, std::max(1.0, radius * 0.025)};
+    const double reach = Painter::shadowReach(sigma);
+    if (!coversOpaquely(parts, dial.adjusted(-reach, -reach, reach, reach + drop.y)))
+        painter.drawShadow(dial, radius, sigma, Color{0, 0, 0, 110}, drop);
     painter.fillPath(circle(centre, radius), LinearGradient::vertical(dial, palette.dialTop, palette.dialBottom));
 
     if (palette.stars > 0.01) {

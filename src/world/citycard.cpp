@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <vector>
 
 #include "style.h"
 #include "ui/keys.h"
@@ -179,6 +180,19 @@ void CityCard::update(const ZoneTime& here, int64_t utcMilliseconds, double seco
     setCaption(world::captionText(dayDifference(here.date, m_there.date), m_there.offsetSeconds - here.offsetSeconds),
                animated);
     setTime(digitalText(m_there.time));
+    const Color glow = SkyPalette::of(m_sky).glow;
+    if (glow != m_glow) {
+        m_glow = glow;
+        requestPaint();
+    }
+}
+
+void CityCard::updateLift()
+{
+    const double lifted = std::clamp(lift.value, 0.0, 1.0);
+    if (lifted == m_paintedLift)
+        return;
+    m_paintedLift = lifted;
     requestPaint();
 }
 
@@ -336,6 +350,18 @@ void CityCard::layout()
 
 void CityCard::paint(Painter& painter)
 {
+    // A frame that repaints only inside the face's dial, as the second hand
+    // moves, has the dial paint over all of the card there.
+    const RectF face = m_face->geometry();
+    std::vector<RectF> parts = painter.clipRects();
+    for (RectF& part : parts) {
+        part.x -= face.x;
+        part.y -= face.y;
+    }
+    const RectF visual = visualRect();
+    if (m_face->coversOpaquely(parts, {visual.x - face.x, visual.y - face.y, visual.width, visual.height}))
+        return;
+
     const Theme& theme = Theme::current();
     const RectF rect = localRect();
     const double lifted = std::clamp(lift.value, 0.0, 1.0);
@@ -344,8 +370,7 @@ void CityCard::paint(Painter& painter)
     painter.fillRoundedRect(rect, kRadius, style::card(), Corners::Continuous);
 
     // The card's top takes on its city's sky.
-    const SkyPalette palette = SkyPalette::of(m_sky);
-    LinearGradient glow{{0, 0}, {0, rect.height * 0.62}, {{0, palette.glow}, {1, palette.glow.withAlpha(0)}}};
+    LinearGradient glow{{0, 0}, {0, rect.height * 0.62}, {{0, m_glow}, {1, m_glow.withAlpha(0)}}};
     painter.fillRoundedRect(rect, kRadius, glow, Corners::Continuous);
     // A hairline lifts the card's edge off the dark page.
     painter.strokeRoundedRect(rect, kRadius, Color{255, 255, 255, 16}, painter.borderWidth(1), Corners::Continuous);
