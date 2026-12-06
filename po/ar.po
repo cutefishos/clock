@@ -1,0 +1,499 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: clock\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos/clock/issues\n"
+"POT-Creation-Date: 2026-11-23 23:17+0800\n"
+"PO-Revision-Date: 2026-12-06 18:15+0200\n"
+"Last-Translator: Ayman Salem <slayerbuggy9@gmail.com>\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#: src/alarms/alarmeditor.cpp src/alarms/alarmspage.cpp
+msgid "New Alarm"
+msgstr "منبه جديد"
+
+#: src/alarms/alarmeditor.cpp
+msgid "Edit Alarm"
+msgstr "تحرير المنبه"
+
+#: src/alarms/alarmeditor.cpp
+msgid "Repeat"
+msgstr "تكرار"
+
+#: src/alarms/alarmeditor.cpp src/alarms/alarmspage.cpp
+#: src/service/alarmservice.cpp
+msgid "Alarm"
+msgstr "منبه"
+
+#: src/alarms/alarmeditor.cpp src/timers/composer.cpp
+msgid "Label"
+msgstr "التسمية"
+
+#: src/alarms/alarmeditor.cpp src/timers/composer.cpp
+msgid "Sound"
+msgstr "الصوت"
+
+#: src/alarms/alarmeditor.cpp src/service/alarmservice.cpp
+msgid "Snooze"
+msgstr "غفوة"
+
+#: src/alarms/alarmeditor.cpp
+msgid "Delete Alarm"
+msgstr "حذف المنبه"
+
+#: src/alarms/alarmeditor.cpp src/timers/composer.cpp src/timers/timercard.cpp
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: src/alarms/alarmeditor.cpp
+msgid "Add"
+msgstr "إضافة"
+
+#: src/alarms/alarmeditor.cpp
+msgid "Save"
+msgstr "حفظ"
+
+#. TRANSLATORS: under the editor's time, such as "Rings in 7 hours 20 minutes".
+#: src/alarms/alarmeditor.cpp
+#, python-brace-format
+msgid "Rings {when}"
+msgstr "يرن {when}"
+
+#: src/alarms/alarmspage.cpp
+msgid "No Alarms"
+msgstr "لا توجد منبهات"
+
+#: src/alarms/alarmspage.cpp
+msgid "Alarms ring even when Clock is closed."
+msgstr "ترن المنبهات حتى عند إغلاق تطبيق الساعة."
+
+#. TRANSLATORS: an alarm's label and when it repeats, such as "Wake Up, Weekdays".
+#: src/alarms/alarmspage.cpp
+#, python-brace-format
+msgid "{label}, {repeat}"
+msgstr "{label}، {repeat}"
+
+#: src/alarms/alarmtime.cpp
+msgid "Every Day"
+msgstr "كل يوم"
+
+#: src/alarms/alarmtime.cpp
+msgid "Weekdays"
+msgstr "أيام الأسبوع"
+
+#: src/alarms/alarmtime.cpp
+msgid "Weekends"
+msgstr "عطلة نهاية الأسبوع"
+
+#: src/alarms/alarmtime.cpp
+msgid "in less than a minute"
+msgstr "بعد أقل من دقيقة"
+
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "in {n} day"
+msgid_plural "in {n} days"
+msgstr[0] "بعد {n} يوم"
+msgstr[1] "بعد يوم واحد"
+msgstr[2] "بعد يومين"
+msgstr[3] "بعد {n} أيام"
+msgstr[4] "بعد {n} يومًا"
+msgstr[5] "بعد {n} يوم"
+
+#. TRANSLATORS: "in 1 day 3 hours"; {days} and {hours} as below.
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "in {days} {hours}"
+msgstr "بعد {days} و{hours}"
+
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} يوم"
+msgstr[1] "يوم واحد"
+msgstr[2] "يومان"
+msgstr[3] "{n} أيام"
+msgstr[4] "{n} يومًا"
+msgstr[5] "{n} يوم"
+
+#: src/alarms/alarmtime.cpp src/service/alarmservice.cpp
+#, python-brace-format
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] "{n} ساعة"
+msgstr[1] "ساعة واحدة"
+msgstr[2] "ساعتان"
+msgstr[3] "{n} ساعات"
+msgstr[4] "{n} ساعة"
+msgstr[5] "{n} ساعة"
+
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "in {n} minute"
+msgid_plural "in {n} minutes"
+msgstr[0] "بعد {n} دقيقة"
+msgstr[1] "بعد دقيقة واحدة"
+msgstr[2] "بعد دقيقتين"
+msgstr[3] "بعد {n} دقائق"
+msgstr[4] "بعد {n} دقيقة"
+msgstr[5] "بعد {n} دقيقة"
+
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "in {n} hour"
+msgid_plural "in {n} hours"
+msgstr[0] "بعد {n} ساعة"
+msgstr[1] "بعد ساعة واحدة"
+msgstr[2] "بعد ساعتين"
+msgstr[3] "بعد {n} ساعات"
+msgstr[4] "بعد {n} ساعة"
+msgstr[5] "بعد {n} ساعة"
+
+#. TRANSLATORS: "in 7 hours 20 minutes".
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "in {hours} {minutes}"
+msgstr "بعد {hours} و{minutes}"
+
+#: src/alarms/alarmtime.cpp src/service/alarmservice.cpp
+#, python-brace-format
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} دقيقة"
+msgstr[1] "دقيقة واحدة"
+msgstr[2] "دقيقتان"
+msgstr[3] "{n} دقائق"
+msgstr[4] "{n} دقيقة"
+msgstr[5] "{n} دقيقة"
+
+#: src/alarms/tones.cpp
+msgid "Chime"
+msgstr "رنين"
+
+#: src/alarms/tones.cpp
+msgid "Pulse"
+msgstr "نبض"
+
+#: src/alarms/tones.cpp
+msgid "Ripple"
+msgstr "تموّج"
+
+#: src/alarms/tones.cpp
+msgid "Glow"
+msgstr "توهّج"
+
+#: src/alarms/tones.cpp
+msgid "Dawn"
+msgstr "فجر"
+
+#: src/clockwindow.cpp cutefish-clock.desktop
+msgid "Clock"
+msgstr "الساعة"
+
+#: src/clockwindow.cpp
+msgid "The time around the world, alarms, a stopwatch and timers."
+msgstr "الوقت حول العالم، والمنبهات، وساعة الإيقاف، والمؤقتات."
+
+#: src/clockwindow.cpp
+msgid "About Clock"
+msgstr "حول الساعة"
+
+#: src/clockwindow.cpp
+msgid "Hide Clock"
+msgstr "إخفاء الساعة"
+
+#: src/clockwindow.cpp
+msgid "Quit Clock"
+msgstr "إنهاء الساعة"
+
+#: src/clockwindow.cpp
+msgid "File"
+msgstr "ملف"
+
+#: src/clockwindow.cpp
+msgid "New"
+msgstr "جديد"
+
+#: src/clockwindow.cpp
+msgid "Close Window"
+msgstr "إغلاق النافذة"
+
+#: src/clockwindow.cpp
+msgid "Edit"
+msgstr "تحرير"
+
+#: src/clockwindow.cpp
+msgid "Undo"
+msgstr "تراجع"
+
+#: src/clockwindow.cpp
+msgid "View"
+msgstr "عرض"
+
+#: src/clockwindow.cpp
+msgid "Window"
+msgstr "نافذة"
+
+#: src/clockwindow.cpp
+msgid "Minimize"
+msgstr "تصغير"
+
+#: src/clockwindow.cpp
+msgid "Zoom"
+msgstr "تكبير/تصغير"
+
+#: src/page.cpp
+msgid "World Clock"
+msgstr "الساعة العالمية"
+
+#: src/page.cpp
+msgid "Alarms"
+msgstr "المنبهات"
+
+#: src/page.cpp
+msgid "Stopwatch"
+msgstr "ساعة الإيقاف"
+
+#: src/page.cpp
+msgid "Timers"
+msgstr "المؤقتات"
+
+#: src/service/alarmservice.cpp
+#, python-brace-format
+msgid "{n} second"
+msgid_plural "{n} seconds"
+msgstr[0] "{n} ثانية"
+msgstr[1] "ثانية واحدة"
+msgstr[2] "ثانيتان"
+msgstr[3] "{n} ثوانٍ"
+msgstr[4] "{n} ثانية"
+msgstr[5] "{n} ثانية"
+
+#: src/service/alarmservice.cpp src/stopwatch/stopwatchpage.cpp
+msgid "Stop"
+msgstr "إيقاف"
+
+#: src/service/alarmservice.cpp src/timers/composer.cpp
+msgid "Timer"
+msgstr "مؤقت"
+
+#. TRANSLATORS: a timer's notification, such as "5 minutes are up".
+#: src/service/alarmservice.cpp
+#, python-brace-format
+msgid "{duration} done"
+msgstr "انتهت {duration}"
+
+#: src/service/alarmservice.cpp src/timers/timercard.cpp
+msgctxt "button"
+msgid "Repeat"
+msgstr "تكرار"
+
+#: src/stopwatch/lapslist.cpp
+#, python-brace-format
+msgid "Lap {n}"
+msgstr "الدورة {n}"
+
+#: src/stopwatch/stopwatchpage.cpp src/timers/composer.cpp
+msgid "Start"
+msgstr "بدء"
+
+#: src/stopwatch/stopwatchpage.cpp
+msgid "Lap"
+msgstr "دورة"
+
+#: src/stopwatch/stopwatchpage.cpp
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+#: src/timers/composer.cpp
+msgid "Recent"
+msgstr "الأخيرة"
+
+#: src/timers/timercard.cpp
+msgid "Done"
+msgstr "انتهى"
+
+#: src/timers/timercard.cpp
+#, python-brace-format
+msgid "Ended {time}"
+msgstr "انتهى {time}"
+
+#: src/timers/timercard.cpp
+msgid "Paused"
+msgstr "متوقف مؤقتًا"
+
+#: src/timers/timercard.cpp
+#, python-brace-format
+msgid "Ends {time}"
+msgstr "ينتهي {time}"
+
+#: src/timers/timercard.cpp
+msgid "Dismiss"
+msgstr "تجاهل"
+
+#: src/timers/timercard.cpp
+msgid "Resume"
+msgstr "استئناف"
+
+#: src/timers/timercard.cpp
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+#: src/timers/timermath.cpp
+#, python-brace-format
+msgid "{n} hr"
+msgstr "{n} س"
+
+#: src/timers/timermath.cpp
+#, python-brace-format
+msgid "{n} min"
+msgstr "{n} د"
+
+#: src/timers/timermath.cpp
+#, python-brace-format
+msgid "{n} sec"
+msgstr "{n} ث"
+
+#: src/timers/timerspage.cpp
+msgid "New Timer"
+msgstr "مؤقت جديد"
+
+#: src/timers/timerspage.cpp
+msgid "Clear Recent Timers"
+msgstr "مسح المؤقتات الأخيرة"
+
+#: src/timers/wheelpicker.cpp
+msgid "hours"
+msgstr "ساعات"
+
+#: src/timers/wheelpicker.cpp
+msgid "min"
+msgstr "دقائق"
+
+#: src/timers/wheelpicker.cpp
+msgid "sec"
+msgstr "ثوانٍ"
+
+#: src/world/addcitydialog.cpp
+msgid "Search city or country"
+msgstr "ابحث عن مدينة أو بلد"
+
+#: src/world/addcitydialog.cpp
+msgid "Added"
+msgstr "تمت الإضافة"
+
+#: src/world/addcitydialog.cpp
+msgid "No matching cities"
+msgstr "لا توجد مدن مطابقة"
+
+#: src/world/addcitydialog.cpp src/world/emptystate.cpp
+#: src/world/worldclockpage.cpp
+msgid "Add City"
+msgstr "إضافة مدينة"
+
+#: src/world/emptystate.cpp
+msgid "No Cities"
+msgstr "لا توجد مدن"
+
+#: src/world/emptystate.cpp
+msgid "Add the cities you keep in touch with to see their time and sky at a glance."
+msgstr "أضف المدن التي تتابعها للاطلاع على وقتها وحالة سمائها بلمحة سريعة."
+
+#: src/world/worldclockpage.cpp
+msgctxt "button"
+msgid "Done"
+msgstr "تم"
+
+#: src/world/worldclockpage.cpp
+msgctxt "button"
+msgid "Edit"
+msgstr "تحرير"
+
+#: src/world/worldclockpage.cpp
+msgid "Add City…"
+msgstr "إضافة مدينة…"
+
+#: src/world/worldclockpage.cpp
+msgid "Remove"
+msgstr "إزالة"
+
+#: src/world/worldclockpage.cpp
+msgid "Done Editing"
+msgstr "إنهاء التحرير"
+
+#: src/world/worldclockpage.cpp
+msgid "Edit Cities"
+msgstr "تحرير المدن"
+
+#: src/world/zonetime.cpp
+msgid "Today"
+msgstr "اليوم"
+
+#: src/world/zonetime.cpp
+msgid "Tomorrow"
+msgstr "غدًا"
+
+#: src/world/zonetime.cpp
+msgid "Yesterday"
+msgstr "أمس"
+
+#: src/world/zonetime.cpp
+#, python-brace-format
+msgid "In {n} day"
+msgid_plural "In {n} days"
+msgstr[0] "بعد {n} يوم"
+msgstr[1] "بعد يوم واحد"
+msgstr[2] "بعد يومين"
+msgstr[3] "بعد {n} أيام"
+msgstr[4] "بعد {n} يومًا"
+msgstr[5] "بعد {n} يوم"
+
+#: src/world/zonetime.cpp
+#, python-brace-format
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "منذ {n} يوم"
+msgstr[1] "منذ يوم واحد"
+msgstr[2] "منذ يومين"
+msgstr[3] "منذ {n} أيام"
+msgstr[4] "منذ {n} يومًا"
+msgstr[5] "منذ {n} يوم"
+
+#: src/world/zonetime.cpp
+#, python-brace-format
+msgid "{n}HR"
+msgid_plural "{n}HRS"
+msgstr[0] "{n} س"
+msgstr[1] "{n} س"
+msgstr[2] "{n} س"
+msgstr[3] "{n} س"
+msgstr[4] "{n} س"
+msgstr[5] "{n} س"
+
+#: src/world/zonetime.cpp
+#, python-brace-format
+msgid "{hours}:{minutes}HRS"
+msgstr "{hours}:{minutes} س"
+
+#: src/world/zonetime.cpp
+#, python-brace-format
+msgid "{day}, {offset}"
+msgstr "{day}، {offset}"
+
+#: cutefish-clock.desktop
+msgid "World clocks, alarms, a stopwatch and timers"
+msgstr "ساعات عالمية ومنبهات وساعة إيقاف ومؤقتات"
+
+#: cutefish-clock.desktop
+msgid "Clock;Time;Alarm;Timer;Stopwatch;World;Time Zone;"
+msgstr "ساعة;وقت;منبه;مؤقت;ساعة إيقاف;عالم;منطقة زمنية;"
+
+#: src/service/cutefish-clock-alarms.desktop
+msgid "Clock Alarms"
+msgstr "منبهات الساعة"
