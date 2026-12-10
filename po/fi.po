@@ -1,0 +1,458 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: cutefish-clock\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"POT-Creation-Date: 2026-11-23 23:17+0800\n"
+"PO-Revision-Date: 2026-11-23 23:17+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/alarms/alarmeditor.cpp src/alarms/alarmspage.cpp
+msgid "New Alarm"
+msgstr "Uusi herätys"
+
+#: src/alarms/alarmeditor.cpp
+msgid "Edit Alarm"
+msgstr "Muokkaa herätystä"
+
+#: src/alarms/alarmeditor.cpp
+msgid "Repeat"
+msgstr "Toista"
+
+#: src/alarms/alarmeditor.cpp src/alarms/alarmspage.cpp
+#: src/service/alarmservice.cpp
+msgid "Alarm"
+msgstr "Herätys"
+
+#: src/alarms/alarmeditor.cpp src/timers/composer.cpp
+msgid "Label"
+msgstr "Nimiö"
+
+#: src/alarms/alarmeditor.cpp src/timers/composer.cpp
+msgid "Sound"
+msgstr "Ääni"
+
+#: src/alarms/alarmeditor.cpp src/service/alarmservice.cpp
+msgid "Snooze"
+msgstr "Torkuta"
+
+#: src/alarms/alarmeditor.cpp
+msgid "Delete Alarm"
+msgstr "Poista herätys"
+
+#: src/alarms/alarmeditor.cpp src/timers/composer.cpp src/timers/timercard.cpp
+msgid "Cancel"
+msgstr "Peruuta"
+
+#: src/alarms/alarmeditor.cpp
+msgid "Add"
+msgstr "Lisää"
+
+#: src/alarms/alarmeditor.cpp
+msgid "Save"
+msgstr "Tallenna"
+
+#. TRANSLATORS: under the editor's time, such as "Rings in 7 hours 20 minutes".
+#: src/alarms/alarmeditor.cpp
+#, python-brace-format
+msgid "Rings {when}"
+msgstr "Soi {when}"
+
+#: src/alarms/alarmspage.cpp
+msgid "No Alarms"
+msgstr "Ei herätyksiä"
+
+#: src/alarms/alarmspage.cpp
+msgid "Alarms ring even when Clock is closed."
+msgstr "Herätykset soivat, vaikka Kello ei olisi käynnissä."
+
+#. TRANSLATORS: an alarm's label and when it repeats, such as "Wake Up, Weekdays".
+#: src/alarms/alarmspage.cpp
+#, python-brace-format
+msgid "{label}, {repeat}"
+msgstr "{label}, {repeat}"
+
+#: src/alarms/alarmtime.cpp
+msgid "Every Day"
+msgstr "Joka päivä"
+
+#: src/alarms/alarmtime.cpp
+msgid "Weekdays"
+msgstr "Arkipäivisin"
+
+#: src/alarms/alarmtime.cpp
+msgid "Weekends"
+msgstr "Viikonloppuisin"
+
+#: src/alarms/alarmtime.cpp
+msgid "in less than a minute"
+msgstr "alle minuutin kuluttua"
+
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "in {n} day"
+msgid_plural "in {n} days"
+msgstr[0] "yli {n} päivä"
+msgstr[1] "yli {n} päivää"
+
+#. TRANSLATORS: "in 1 day 3 hours"; {days} and {hours} as below.
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "in {days} {hours}"
+msgstr "{days} {hours} kuluttua"
+
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} päivä"
+msgstr[1] "{n} päivää"
+
+#: src/alarms/alarmtime.cpp src/service/alarmservice.cpp
+#, python-brace-format
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] "{n} tunti"
+msgstr[1] "{n} tuntia"
+
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "in {n} minute"
+msgid_plural "in {n} minutes"
+msgstr[0] "{n} minuutin kuluttua"
+msgstr[1] "{n} minuutin kuluttua"
+
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "in {n} hour"
+msgid_plural "in {n} hours"
+msgstr[0] "{n} tunnin kuluttua"
+msgstr[1] "{n} tunnin kuluttua"
+
+#. TRANSLATORS: "in 7 hours 20 minutes".
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "in {hours} {minutes}"
+msgstr "{hours} {minutes} kuluttua"
+
+#: src/alarms/alarmtime.cpp src/service/alarmservice.cpp
+#, python-brace-format
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} minuutti"
+msgstr[1] "{n} minuuttia"
+
+#: src/alarms/tones.cpp
+msgid "Chime"
+msgstr "Kellopeli"
+
+#: src/alarms/tones.cpp
+msgid "Pulse"
+msgstr "Syke"
+
+#: src/alarms/tones.cpp
+msgid "Ripple"
+msgstr "Aaltoilu"
+
+#: src/alarms/tones.cpp
+msgid "Glow"
+msgstr "Hehku"
+
+#: src/alarms/tones.cpp
+msgid "Dawn"
+msgstr "Aamunkoitto"
+
+#: src/clockwindow.cpp cutefish-clock.desktop
+msgid "Clock"
+msgstr "Kello"
+
+#: src/clockwindow.cpp
+msgid "The time around the world, alarms, a stopwatch and timers."
+msgstr "Maailman kellonajat, herätykset, sekuntikello ja ajastimet."
+
+#: src/clockwindow.cpp
+msgid "About Clock"
+msgstr "Tietoja Kello-sovelluksesta"
+
+#: src/clockwindow.cpp
+msgid "Hide Clock"
+msgstr "Kätke Kello"
+
+#: src/clockwindow.cpp
+msgid "Quit Clock"
+msgstr "Lopeta Kello"
+
+#: src/clockwindow.cpp
+msgid "File"
+msgstr "Tiedosto"
+
+#: src/clockwindow.cpp
+msgid "New"
+msgstr "Uusi"
+
+#: src/clockwindow.cpp
+msgid "Close Window"
+msgstr "Sulje ikkuna"
+
+#: src/clockwindow.cpp
+msgid "Edit"
+msgstr "Muokkaa"
+
+#: src/clockwindow.cpp
+msgid "Undo"
+msgstr "Kumoa"
+
+#: src/clockwindow.cpp
+msgid "View"
+msgstr "Näytä"
+
+#: src/clockwindow.cpp
+msgid "Window"
+msgstr "Ikkuna"
+
+#: src/clockwindow.cpp
+msgid "Minimize"
+msgstr "Pienennä"
+
+#: src/clockwindow.cpp
+msgid "Zoom"
+msgstr "Zoomaa"
+
+#: src/page.cpp
+msgid "World Clock"
+msgstr "Maailmankello"
+
+#: src/page.cpp
+msgid "Alarms"
+msgstr "Herätykset"
+
+#: src/page.cpp
+msgid "Stopwatch"
+msgstr "Sekuntikello"
+
+#: src/page.cpp
+msgid "Timers"
+msgstr "Ajastimet"
+
+#: src/service/alarmservice.cpp
+#, python-brace-format
+msgid "{n} second"
+msgid_plural "{n} seconds"
+msgstr[0] "{n} sekunti"
+msgstr[1] "{n} sekuntia"
+
+#: src/service/alarmservice.cpp src/stopwatch/stopwatchpage.cpp
+msgid "Stop"
+msgstr "Pysäytä"
+
+#: src/service/alarmservice.cpp src/timers/composer.cpp
+msgid "Timer"
+msgstr "Ajastin"
+
+#. TRANSLATORS: a timer's notification, such as "5 minutes are up".
+#: src/service/alarmservice.cpp
+#, python-brace-format
+msgid "{duration} done"
+msgstr "{duration} valmis"
+
+#: src/service/alarmservice.cpp src/timers/timercard.cpp
+msgctxt "button"
+msgid "Repeat"
+msgstr "Toista"
+
+#: src/stopwatch/lapslist.cpp
+#, python-brace-format
+msgid "Lap {n}"
+msgstr "Kierros {n}"
+
+#: src/stopwatch/stopwatchpage.cpp src/timers/composer.cpp
+msgid "Start"
+msgstr "Käynnistä"
+
+#: src/stopwatch/stopwatchpage.cpp
+msgid "Lap"
+msgstr "Kierros"
+
+#: src/stopwatch/stopwatchpage.cpp
+msgid "Reset"
+msgstr "Nollaa"
+
+#: src/timers/composer.cpp
+msgid "Recent"
+msgstr "Viimeisimmät"
+
+#: src/timers/timercard.cpp
+msgid "Done"
+msgstr "Valmis"
+
+#: src/timers/timercard.cpp
+#, python-brace-format
+msgid "Ended {time}"
+msgstr "Päättyi {time}"
+
+#: src/timers/timercard.cpp
+msgid "Paused"
+msgstr "Keskeytetty"
+
+#: src/timers/timercard.cpp
+#, python-brace-format
+msgid "Ends {time}"
+msgstr "Päättyy {time}"
+
+#: src/timers/timercard.cpp
+msgid "Dismiss"
+msgstr "Kuittaa"
+
+#: src/timers/timercard.cpp
+msgid "Resume"
+msgstr "Jatka"
+
+#: src/timers/timercard.cpp
+msgid "Pause"
+msgstr "Keskeytä"
+
+#: src/timers/timermath.cpp
+#, python-brace-format
+msgid "{n} hr"
+msgstr "{n} t"
+
+#: src/timers/timermath.cpp
+#, python-brace-format
+msgid "{n} min"
+msgstr "{n} min"
+
+#: src/timers/timermath.cpp
+#, python-brace-format
+msgid "{n} sec"
+msgstr "{n} s"
+
+#: src/timers/timerspage.cpp
+msgid "New Timer"
+msgstr "Uusi ajastin"
+
+#: src/timers/timerspage.cpp
+msgid "Clear Recent Timers"
+msgstr "Tyhjennä viimeisimmät ajastimet"
+
+#: src/timers/wheelpicker.cpp
+msgid "hours"
+msgstr "tuntia"
+
+#: src/timers/wheelpicker.cpp
+msgid "min"
+msgstr "min"
+
+#: src/timers/wheelpicker.cpp
+msgid "sec"
+msgstr "s"
+
+#: src/world/addcitydialog.cpp
+msgid "Search city or country"
+msgstr "Hae kaupunkia tai maata"
+
+#: src/world/addcitydialog.cpp
+msgid "Added"
+msgstr "Lisätty"
+
+#: src/world/addcitydialog.cpp
+msgid "No matching cities"
+msgstr "Ei vastaavia kaupunkeja"
+
+#: src/world/addcitydialog.cpp src/world/emptystate.cpp
+#: src/world/worldclockpage.cpp
+msgid "Add City"
+msgstr "Lisää kaupunki"
+
+#: src/world/emptystate.cpp
+msgid "No Cities"
+msgstr "Ei kaupunkeja"
+
+#: src/world/emptystate.cpp
+msgid "Add the cities you keep in touch with to see their time and sky at a glance."
+msgstr "Lisää sinulle tärkeitä kaupunkeja nähdäksesi niiden kellonajan ja sään yhdellä silmäyksellä."
+
+#: src/world/worldclockpage.cpp
+msgctxt "button"
+msgid "Done"
+msgstr "Valmis"
+
+#: src/world/worldclockpage.cpp
+msgctxt "button"
+msgid "Edit"
+msgstr "Muokkaa"
+
+#: src/world/worldclockpage.cpp
+msgid "Add City…"
+msgstr "Lisää kaupunki…"
+
+#: src/world/worldclockpage.cpp
+msgid "Remove"
+msgstr "Poista"
+
+#: src/world/worldclockpage.cpp
+msgid "Done Editing"
+msgstr "Muokkaus valmis"
+
+#: src/world/worldclockpage.cpp
+msgid "Edit Cities"
+msgstr "Muokkaa kaupunkeja"
+
+#: src/world/zonetime.cpp
+msgid "Today"
+msgstr "Tänään"
+
+#: src/world/zonetime.cpp
+msgid "Tomorrow"
+msgstr "Huomenna"
+
+#: src/world/zonetime.cpp
+msgid "Yesterday"
+msgstr "Eilen"
+
+#: src/world/zonetime.cpp
+#, python-brace-format
+msgid "In {n} day"
+msgid_plural "In {n} days"
+msgstr[0] "{n} päivän kuluttua"
+msgstr[1] "{n} päivän kuluttua"
+
+#: src/world/zonetime.cpp
+#, python-brace-format
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} päivä sitten"
+msgstr[1] "{n} päivää sitten"
+
+#: src/world/zonetime.cpp
+#, python-brace-format
+msgid "{n}HR"
+msgid_plural "{n}HRS"
+msgstr[0] "{n} t"
+msgstr[1] "{n} t"
+
+#: src/world/zonetime.cpp
+#, python-brace-format
+msgid "{hours}:{minutes}HRS"
+msgstr "{hours}:{minutes}"
+
+#: src/world/zonetime.cpp
+#, python-brace-format
+msgid "{day}, {offset}"
+msgstr "{day}, {offset}"
+
+#: cutefish-clock.desktop
+msgid "World clocks, alarms, a stopwatch and timers"
+msgstr "Maailmankellot, herätykset, sekuntikello ja ajastimet"
+
+#: cutefish-clock.desktop
+msgid "Clock;Time;Alarm;Timer;Stopwatch;World;Time Zone;"
+msgstr "Kello;Aika;Herätys;Ajastin;Sekuntikello;Maailma;Aikavyöhyke;"
+
+#: src/service/cutefish-clock-alarms.desktop
+msgid "Clock Alarms"
+msgstr "Kellon herätykset"
