@@ -1,0 +1,458 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: cutefish-clock\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"POT-Creation-Date: 2026-11-23 23:17+0800\n"
+"PO-Revision-Date: 2026-11-23 23:17+0800\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/alarms/alarmeditor.cpp src/alarms/alarmspage.cpp
+msgid "New Alarm"
+msgstr "Új ébresztő"
+
+#: src/alarms/alarmeditor.cpp
+msgid "Edit Alarm"
+msgstr "Ébresztő szerkesztése"
+
+#: src/alarms/alarmeditor.cpp
+msgid "Repeat"
+msgstr "Ismétlés"
+
+#: src/alarms/alarmeditor.cpp src/alarms/alarmspage.cpp
+#: src/service/alarmservice.cpp
+msgid "Alarm"
+msgstr "Ébresztő"
+
+#: src/alarms/alarmeditor.cpp src/timers/composer.cpp
+msgid "Label"
+msgstr "Címke"
+
+#: src/alarms/alarmeditor.cpp src/timers/composer.cpp
+msgid "Sound"
+msgstr "Hang"
+
+#: src/alarms/alarmeditor.cpp src/service/alarmservice.cpp
+msgid "Snooze"
+msgstr "Szundi"
+
+#: src/alarms/alarmeditor.cpp
+msgid "Delete Alarm"
+msgstr "Ébresztő törlése"
+
+#: src/alarms/alarmeditor.cpp src/timers/composer.cpp src/timers/timercard.cpp
+msgid "Cancel"
+msgstr "Mégse"
+
+#: src/alarms/alarmeditor.cpp
+msgid "Add"
+msgstr "Hozzáadás"
+
+#: src/alarms/alarmeditor.cpp
+msgid "Save"
+msgstr "Mentés"
+
+#. TRANSLATORS: under the editor's time, such as "Rings in 7 hours 20 minutes".
+#: src/alarms/alarmeditor.cpp
+#, python-brace-format
+msgid "Rings {when}"
+msgstr "Csengetés {when}"
+
+#: src/alarms/alarmspage.cpp
+msgid "No Alarms"
+msgstr "Nincsenek ébresztők"
+
+#: src/alarms/alarmspage.cpp
+msgid "Alarms ring even when Clock is closed."
+msgstr "Az ébresztők akkor is csörögnek, ha az Óra be van zárva."
+
+#. TRANSLATORS: an alarm's label and when it repeats, such as "Wake Up, Weekdays".
+#: src/alarms/alarmspage.cpp
+#, python-brace-format
+msgid "{label}, {repeat}"
+msgstr "{label}, {repeat}"
+
+#: src/alarms/alarmtime.cpp
+msgid "Every Day"
+msgstr "Minden nap"
+
+#: src/alarms/alarmtime.cpp
+msgid "Weekdays"
+msgstr "Hétköznap"
+
+#: src/alarms/alarmtime.cpp
+msgid "Weekends"
+msgstr "Hétvégén"
+
+#: src/alarms/alarmtime.cpp
+msgid "in less than a minute"
+msgstr "kevesebb mint egy perc múlva"
+
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "in {n} day"
+msgid_plural "in {n} days"
+msgstr[0] "{n} nap múlva"
+msgstr[1] "{n} nap múlva"
+
+#. TRANSLATORS: "in 1 day 3 hours"; {days} and {hours} as below.
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "in {days} {hours}"
+msgstr "{days} {hours} múlva"
+
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] "{n} nap"
+msgstr[1] "{n} nap"
+
+#: src/alarms/alarmtime.cpp src/service/alarmservice.cpp
+#, python-brace-format
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] "{n} óra"
+msgstr[1] "{n} óra"
+
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "in {n} minute"
+msgid_plural "in {n} minutes"
+msgstr[0] "{n} perc múlva"
+msgstr[1] "{n} perc múlva"
+
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "in {n} hour"
+msgid_plural "in {n} hours"
+msgstr[0] "{n} óra múlva"
+msgstr[1] "{n} óra múlva"
+
+#. TRANSLATORS: "in 7 hours 20 minutes".
+#: src/alarms/alarmtime.cpp
+#, python-brace-format
+msgid "in {hours} {minutes}"
+msgstr "{hours} {minutes} múlva"
+
+#: src/alarms/alarmtime.cpp src/service/alarmservice.cpp
+#, python-brace-format
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] "{n} perc"
+msgstr[1] "{n} perc"
+
+#: src/alarms/tones.cpp
+msgid "Chime"
+msgstr "Harangjáték"
+
+#: src/alarms/tones.cpp
+msgid "Pulse"
+msgstr "Pulzus"
+
+#: src/alarms/tones.cpp
+msgid "Ripple"
+msgstr "Hullám"
+
+#: src/alarms/tones.cpp
+msgid "Glow"
+msgstr "Ragyogás"
+
+#: src/alarms/tones.cpp
+msgid "Dawn"
+msgstr "Hajnal"
+
+#: src/clockwindow.cpp cutefish-clock.desktop
+msgid "Clock"
+msgstr "Óra"
+
+#: src/clockwindow.cpp
+msgid "The time around the world, alarms, a stopwatch and timers."
+msgstr "Világóra, ébresztők, stopper és időzítők."
+
+#: src/clockwindow.cpp
+msgid "About Clock"
+msgstr "Az Óra névjegye"
+
+#: src/clockwindow.cpp
+msgid "Hide Clock"
+msgstr "Az Óra elrejtése"
+
+#: src/clockwindow.cpp
+msgid "Quit Clock"
+msgstr "Kilépés az Órából"
+
+#: src/clockwindow.cpp
+msgid "File"
+msgstr "Fájl"
+
+#: src/clockwindow.cpp
+msgid "New"
+msgstr "Új"
+
+#: src/clockwindow.cpp
+msgid "Close Window"
+msgstr "Ablak bezárása"
+
+#: src/clockwindow.cpp
+msgid "Edit"
+msgstr "Szerkesztés"
+
+#: src/clockwindow.cpp
+msgid "Undo"
+msgstr "Visszavonás"
+
+#: src/clockwindow.cpp
+msgid "View"
+msgstr "Nézet"
+
+#: src/clockwindow.cpp
+msgid "Window"
+msgstr "Ablak"
+
+#: src/clockwindow.cpp
+msgid "Minimize"
+msgstr "Minimalizálás"
+
+#: src/clockwindow.cpp
+msgid "Zoom"
+msgstr "Maximalizálás"
+
+#: src/page.cpp
+msgid "World Clock"
+msgstr "Világóra"
+
+#: src/page.cpp
+msgid "Alarms"
+msgstr "Ébresztők"
+
+#: src/page.cpp
+msgid "Stopwatch"
+msgstr "Stopper"
+
+#: src/page.cpp
+msgid "Timers"
+msgstr "Időzítők"
+
+#: src/service/alarmservice.cpp
+#, python-brace-format
+msgid "{n} second"
+msgid_plural "{n} seconds"
+msgstr[0] "{n} másodperc"
+msgstr[1] "{n} másodperc"
+
+#: src/service/alarmservice.cpp src/stopwatch/stopwatchpage.cpp
+msgid "Stop"
+msgstr "Leállítás"
+
+#: src/service/alarmservice.cpp src/timers/composer.cpp
+msgid "Timer"
+msgstr "Időzítő"
+
+#. TRANSLATORS: a timer's notification, such as "5 minutes are up".
+#: src/service/alarmservice.cpp
+#, python-brace-format
+msgid "{duration} done"
+msgstr "{duration} letelt"
+
+#: src/service/alarmservice.cpp src/timers/timercard.cpp
+msgctxt "button"
+msgid "Repeat"
+msgstr "Ismétlés"
+
+#: src/stopwatch/lapslist.cpp
+#, python-brace-format
+msgid "Lap {n}"
+msgstr "{n}. kör"
+
+#: src/stopwatch/stopwatchpage.cpp src/timers/composer.cpp
+msgid "Start"
+msgstr "Indítás"
+
+#: src/stopwatch/stopwatchpage.cpp
+msgid "Lap"
+msgstr "Kör"
+
+#: src/stopwatch/stopwatchpage.cpp
+msgid "Reset"
+msgstr "Nullázás"
+
+#: src/timers/composer.cpp
+msgid "Recent"
+msgstr "Előzmények"
+
+#: src/timers/timercard.cpp
+msgid "Done"
+msgstr "Kész"
+
+#: src/timers/timercard.cpp
+#, python-brace-format
+msgid "Ended {time}"
+msgstr "Lejárt: {time}"
+
+#: src/timers/timercard.cpp
+msgid "Paused"
+msgstr "Szüneteltetve"
+
+#: src/timers/timercard.cpp
+#, python-brace-format
+msgid "Ends {time}"
+msgstr "Lejár: {time}"
+
+#: src/timers/timercard.cpp
+msgid "Dismiss"
+msgstr "Elvetés"
+
+#: src/timers/timercard.cpp
+msgid "Resume"
+msgstr "Folytatás"
+
+#: src/timers/timercard.cpp
+msgid "Pause"
+msgstr "Szünet"
+
+#: src/timers/timermath.cpp
+#, python-brace-format
+msgid "{n} hr"
+msgstr "{n} óra"
+
+#: src/timers/timermath.cpp
+#, python-brace-format
+msgid "{n} min"
+msgstr "{n} perc"
+
+#: src/timers/timermath.cpp
+#, python-brace-format
+msgid "{n} sec"
+msgstr "{n} mp"
+
+#: src/timers/timerspage.cpp
+msgid "New Timer"
+msgstr "Új időzítő"
+
+#: src/timers/timerspage.cpp
+msgid "Clear Recent Timers"
+msgstr "Előzmények törlése"
+
+#: src/timers/wheelpicker.cpp
+msgid "hours"
+msgstr "óra"
+
+#: src/timers/wheelpicker.cpp
+msgid "min"
+msgstr "perc"
+
+#: src/timers/wheelpicker.cpp
+msgid "sec"
+msgstr "mp"
+
+#: src/world/addcitydialog.cpp
+msgid "Search city or country"
+msgstr "Város vagy ország keresése"
+
+#: src/world/addcitydialog.cpp
+msgid "Added"
+msgstr "Hozzáadva"
+
+#: src/world/addcitydialog.cpp
+msgid "No matching cities"
+msgstr "Nincs találat"
+
+#: src/world/addcitydialog.cpp src/world/emptystate.cpp
+#: src/world/worldclockpage.cpp
+msgid "Add City"
+msgstr "Város hozzáadása"
+
+#: src/world/emptystate.cpp
+msgid "No Cities"
+msgstr "Nincsenek városok"
+
+#: src/world/emptystate.cpp
+msgid "Add the cities you keep in touch with to see their time and sky at a glance."
+msgstr "Adja hozzá a kívánt városokat, hogy egy pillantással lássa a helyi időt és a napszakot."
+
+#: src/world/worldclockpage.cpp
+msgctxt "button"
+msgid "Done"
+msgstr "Kész"
+
+#: src/world/worldclockpage.cpp
+msgctxt "button"
+msgid "Edit"
+msgstr "Szerkesztés"
+
+#: src/world/worldclockpage.cpp
+msgid "Add City…"
+msgstr "Város hozzáadása…"
+
+#: src/world/worldclockpage.cpp
+msgid "Remove"
+msgstr "Eltávolítás"
+
+#: src/world/worldclockpage.cpp
+msgid "Done Editing"
+msgstr "Szerkesztés kész"
+
+#: src/world/worldclockpage.cpp
+msgid "Edit Cities"
+msgstr "Városok szerkesztése"
+
+#: src/world/zonetime.cpp
+msgid "Today"
+msgstr "Ma"
+
+#: src/world/zonetime.cpp
+msgid "Tomorrow"
+msgstr "Holnap"
+
+#: src/world/zonetime.cpp
+msgid "Yesterday"
+msgstr "Tegnap"
+
+#: src/world/zonetime.cpp
+#, python-brace-format
+msgid "In {n} day"
+msgid_plural "In {n} days"
+msgstr[0] "{n} nap múlva"
+msgstr[1] "{n} nap múlva"
+
+#: src/world/zonetime.cpp
+#, python-brace-format
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} napja"
+msgstr[1] "{n} napja"
+
+#: src/world/zonetime.cpp
+#, python-brace-format
+msgid "{n}HR"
+msgid_plural "{n}HRS"
+msgstr[0] "{n} óra"
+msgstr[1] "{n} óra"
+
+#: src/world/zonetime.cpp
+#, python-brace-format
+msgid "{hours}:{minutes}HRS"
+msgstr "{hours}:{minutes} óra"
+
+#: src/world/zonetime.cpp
+#, python-brace-format
+msgid "{day}, {offset}"
+msgstr "{day}, {offset}"
+
+#: cutefish-clock.desktop
+msgid "World clocks, alarms, a stopwatch and timers"
+msgstr "Világórák, ébresztők, stopper és időzítők"
+
+#: cutefish-clock.desktop
+msgid "Clock;Time;Alarm;Timer;Stopwatch;World;Time Zone;"
+msgstr "Óra;Idő;Ébresztő;Időzítő;Stopper;Világóra;Időzóna;"
+
+#: src/service/cutefish-clock-alarms.desktop
+msgid "Clock Alarms"
+msgstr "Óra ébresztők"
